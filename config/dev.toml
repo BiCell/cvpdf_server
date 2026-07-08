@@ -1,0 +1,60 @@
+[development]
+APP.DEBUG = true
+APP.TITLE = "pdf2excel"
+APP.DESCRIPTION = "cv"
+APP.DOCS_URL = "/openapi/docs" # 文档地址 默认为docs
+APP.OPENAPI_URL = "/openapi/openapi.json" # 文档关联请求数据接口
+APP.REDOC_URL = "/openapi/redoc" # redoc 文档
+APP.API_VERSION = "/api/v1" # API版本
+APP.LOG_PATH = "./log" # 日志路径
+
+# 数据库1（密码见 config/secrets.toml）
+POSTGRESQL.USER = "postgres"
+POSTGRESQL.HOST = "localhost"
+POSTGRESQL.PORT = 5432
+POSTGRESQL.DATABASE = "cvpdf"
+
+# JWT鉴权（SECRET_KEY 见 config/secrets.toml）
+JWT.ALGORITHM = "HS256"
+JWT.ACCESS_TOKEN_EXPIRE_MINUTES = 10080 # token过期时间 分钟
+
+# 腾讯COS（SECRET_ID / SECRET_KEY 见 config/secrets.toml）
+TENCENT.COS.BUCKET = "dps-1314564919"
+TENCENT.COS.REGION = "ap-shanghai"
+TENCENT.COS.SCHEME = "https"
+
+# 腾讯云 STS（临时密钥服务）
+TENCENT.STS.URL = "https://sts.tencentcloudapi.com/"
+TENCENT.STS.DOMAIN = "sts.tencentcloudapi.com"
+TENCENT.STS.DURATION_SECONDS = 3600
+TENCENT.STS.ALLOW_PREFIX = ["*", ]
+TENCENT.STS.ALLOW_ACTIONS = [
+    "name/cos:PutObject",
+    "name/cos:PostObject",
+    "name/cos:InitiateMultipartUpload",
+    "name/cos:ListMultipartUploads",
+    "name/cos:ListParts",
+    "name/cos:UploadPart",
+    "name/cos:CompleteMultipartUpload",
+    "name/cos:GetObject"
+]
+
+# CASBIN
+CASBIN.CASBIN_MODEL_PATH = "config/rbac.conf"
+
+# 时区
+TIMEZONE = "Asia/Shanghai"
+
+# Redis 配置（供 Celery + 直接 Redis 客户端使用）
+REDIS.HOST = "127.0.0.1"
+REDIS.PORT = 6379
+REDIS.DB = 0
+REDIS.BROKER = "redis://127.0.0.1:6379/2"
+REDIS.BACKEND = "redis://127.0.0.1:6379/3"
+
+# 文件上传方式配置
+# 可选值: "cos"（通过腾讯云COS传递文件） 或 "direct"（通过接口直接上传文件到本地）
+# 修改此配置后，重启服务生效
+FILE_UPLOAD.MODE = "direct"
+
+

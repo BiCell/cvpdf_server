@@ -1,0 +1,29 @@
+[product]
+APP.DEBUG = true
+APP.TITLE = "product-cv-backend"
+APP.DESCRIPTION = "DPS"
+APP.DOCS_URL = "/openapi/docs" # 文档地址 默认为docs
+APP.OPENAPI_URL = "/openapi/openapi.json" # 文档关联请求数据接口
+APP.REDOC_URL = "/openapi/redoc" # redoc 文档
+APP.API_VERSION = "/api/v1" # API版本
+APP.LOG_PATH = "./log" # 日志路径
+
+# Sentry（DSN 见 config/secrets.toml）
+SENTRY.ENVIRONMENT = "production"
+
+# 数据库（密码见 config/secrets.toml）
+POSTGRESQL.USER = "postgres"
+POSTGRESQL.HOST = "localhost"
+POSTGRESQL.PORT = 5432
+POSTGRESQL.DATABASE = "product-cv"
+
+# JWT鉴权（SECRET_KEY 见 config/secrets.toml）
+JWT.ALGORITHM = "HS256"
+JWT.ACCESS_TOKEN_EXPIRE_MINUTES = 10080 # token过期时间 分钟
+
+# 腾讯COS（SECRET_ID / SECRET_KEY 见 config/secrets.toml）
+TENCENT.COS.BUCKET = "union-pay-mall-1314564919"
+TENCENT.COS.REGION = "ap-shanghai"
+
+# 澈讯（密钥见 config/secrets.toml，按需启用）
+# CHEXUN.DOMAIN = "https://testrights.chexun.link"
